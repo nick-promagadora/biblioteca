@@ -1,12 +1,99 @@
 {% extends 'base.html' %}
 {% block content %}
+
+<style>
+  /* Título */
+  h2 {
+    color: #b08d2e;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+  }
+
+  /* Botão Novo Leitor */
+  .btn-success {
+    background: linear-gradient(45deg, #a7dca5, #d4ffce);
+    color: #3b5f2b !important;
+    border: 1px solid #7bbb6f;
+    font-weight: 600;
+    box-shadow: 0 0 8px rgba(100, 170, 90, 0.3);
+  }
+
+  .btn-success:hover {
+    background: linear-gradient(45deg, #caffc4, #efffea);
+    box-shadow: 0 0 12px rgba(100, 170, 90, 0.5);
+  }
+
+  /* Botões Editar / Excluir */
+  .btn-sm.btn-primary {
+    background: linear-gradient(45deg, #c9a735, #f5e59f);
+    color: #4b3a11 !important;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+  }
+
+  .btn-sm.btn-primary:hover {
+    background: linear-gradient(45deg, #e7c85a, #fff4b5);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.7);
+    transform: scale(1.05);
+  }
+
+  .btn-sm.btn-danger {
+    background: linear-gradient(45deg, #d9534f, #ffb5b5);
+    color: #fff !important;
+    border: none;
+    font-weight: 600;
+  }
+
+  .btn-sm.btn-danger:hover {
+    background: linear-gradient(45deg, #ff6b6b, #ffd4d4);
+    transform: scale(1.05);
+  }
+
+  /* Tabela estilizada */
+  table {
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: #fff7db;
+  }
+
+  thead th {
+    color: #7a5e1e;
+    font-weight: 700;
+    border-bottom: 2px solid #d4af37 !important;
+  }
+
+  tbody tr:hover {
+    background: #fff8d6;
+    transition: 0.2s ease-in-out;
+  }
+
+  td {
+    color: #6d5a2b;
+    font-weight: 500;
+  }
+</style>
+
+<!-- Título e botão -->
 <div class="d-flex justify-content-between align-items-center mb-3">
   <h2>Leitores</h2>
-  <a href="/leitores/novo/" class="btn btn-success">Novo Leitor</a>
+  <a href="/leitores/novo/" class="btn btn-success">＋ Novo Leitor</a>
 </div>
 
+<!-- Tabela -->
 <table class="table table-striped">
-  <thead><tr><th>Nome</th><th>Email</th><th class="text-end">Ações</th></tr></thead>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Email</th>
+      <th class="text-end">Ações</th>
+    </tr>
+  </thead>
+
   <tbody>
     {% for leitor in leitores %}
     <tr>
@@ -17,9 +104,13 @@
         <a href="/leitores/{{ leitor.id }}/excluir/" class="btn btn-sm btn-danger" onclick="return confirmarAcao('Deseja excluir este leitor?');">Excluir</a>
       </td>
     </tr>
+
     {% empty %}
-    <tr><td colspan="3" class="text-center">Nenhum leitor cadastrado.</td></tr>
+    <tr>
+      <td colspan="3" class="text-center">Nenhum leitor cadastrado.</td>
+    </tr>
     {% endfor %}
   </tbody>
 </table>
+
 {% endblock %}

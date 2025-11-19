@@ -4,7 +4,7 @@ from .models import Livro, Leitor, Emprestimo
 class LivroForm(forms.ModelForm):
     class Meta:
         model = Livro
-        fields = ["titulo", "autor", "ano_publicacao", "disponivel"]
+        fields = ["titulo", "autor", "ano_publicacao", "genero", "disponivel" ]
 
 class LeitorForm(forms.ModelForm):
     class Meta:

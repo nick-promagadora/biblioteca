@@ -1,18 +1,74 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="row justify-content-center">
+
+<style>
+  body {
+    background: #f5e7d0; /* Bege suave */
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Card */
+  .login-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 14px;
+    padding: 25px;
+    border: 2px solid #d4af37; /* Dourado */
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Título com brilho dourado */
+  .login-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #b08d2e;
+    text-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+  }
+
+  /* Botão dourado */
+  .btn-gold {
+    background: linear-gradient(45deg, #c9a735, #f8e28b);
+    color: #4a3a08 !important;
+    border: none;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+    transition: 0.3s ease-in-out;
+    font-weight: 600;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(45deg, #e2c453, #fff0b8);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.9);
+    transform: scale(1.03);
+  }
+
+  .login-note {
+    color: #866f3d;
+    font-weight: 500;
+  }
+</style>
+
+<div class="row justify-content-center mt-5">
   <div class="col-md-4">
-    <div class="card">
-      <div class="card-header">Entrar</div>
+
+    <div class="login-card">
+      <div class="login-title">✨ Login ✨</div>
+
       <div class="card-body">
         <form method="post">
           {% csrf_token %}
           {{ form.as_p }}
-          <button type="submit" class="btn btn-primary w-100">Login</button>
+          <button type="submit" class="btn btn-gold w-100 mt-3">Entrar</button>
         </form>
       </div>
     </div>
+
+    <div class="text-center mt-3 login-note">
+      Faça login para acessar o sistema.
+    </div>
+
   </div>
-  <div class="text-center mt-3 text-muted">Faça login para acessar o sistema.</div>
 </div>
+
 {% endblock %}

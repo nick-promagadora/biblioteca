@@ -1,12 +1,143 @@
 {% extends 'base.html' %}
 {% block content %}
+
+<style>
+  body {
+    background: #ffffff; /* Fundo branco */
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Título principal */
+  h1 {
+    color: #b08d2e;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+  }
+
+  h3 {
+    color: #a3832e;
+    font-weight: 600;
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.3);
+  }
+
+  /* Card dourado */
+  .card {
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+  }
+
+  .card-title {
+    color: #a3832e;
+    font-weight: 600;
+    text-shadow: 0 0 3px rgba(212, 175, 55, 0.25);
+  }
+
+  .display-6 {
+    color: #745c27;
+    font-weight: 700;
+  }
+
+  /* Cards dos top livros */
+  .top-card {
+    background: #ffffff;
+    border: 2px solid #e2c45c;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+  }
+
+  /* Texto */
+  .text-muted {
+    color: #8c7745 !important;
+  }
+
+</style>
+
 <div class="row">
   <div class="col-12">
-    <h1>Bem-vindo à Mini Biblioteca Virtual</h1>
+    <h1>✨ Bem-vindo à Mini Biblioteca Virtual ✨</h1>
     <p class="text-muted">Resumo do sistema</p>
   </div>
-  <div class="col-md-4"><div class="card mb-3"><div class="card-body"><h5 class="card-title">Livros</h5><p class="card-text display-6">{{ contagem.livros }}</p></div></div></div>
-  <div class="col-md-4"><div class="card mb-3"><div class="card-body"><h5 class="card-title">Leitores</h5><p class="card-text display-6">{{ contagem.leitores }}</p></div></div></div>
-  <div class="col-md-4"><div class="card mb-3"><div class="card-body"><h5 class="card-title">Empréstimos</h5><p class="card-text display-6">{{ contagem.emprestimos }}</p></div></div></div>
+
+  <!-- Cards principais -->
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">📘 Livros</h5>
+        <p class="card-text display-6">{{ contagem.livros }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">👤 Leitores</h5>
+        <p class="card-text display-6">{{ contagem.leitores }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">📦 Empréstimos</h5>
+        <p class="card-text display-6">{{ contagem.emprestimos }}</p>
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- Top 3 mais emprestados -->
+<div class="row mt-4">
+  <div class="col-12">
+    <h3>📚 Top 6 Livros Mais Emprestados</h3>
+  </div>
+
+  {% if top_livros %}
+    {% for livro in top_livros %}
+    <div class="col-md-4 col-12">
+      <div class="card top-card mb-3">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ livro.titulo }}</h5>
+          <p class="text-muted mb-1">{{ livro.autor }}</p>
+          <p class="fw-bold mb-0">{{ livro.total_emprestimos }} empréstimos</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">Nenhum empréstimo registrado ainda.</p>
+  {% endif %}
+</div>
+
+<div class="row mt-4">
+  <div class="col-12">
+    <h3>📚 Top 3 Leitores </h3>
+  </div>
+
+  {% if top_leitores %}
+    {% for leitor in top_leitores %}
+    <div class="col-md-4 col-12">
+      <div class="card top-card mb-3">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ leitor.nome }}</h5>
+          <p class="text-muted mb-1">{{ leitor.email }}</p>
+          <p class="fw-bold mb-0">{{ leitor.total_emprestimos }} empréstimos</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">Nenhum empréstimo registrado ainda.</p>
+  {% endif %}
+</div>
+
 {% endblock %}

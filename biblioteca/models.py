@@ -5,6 +5,7 @@ class Livro(models.Model):
     autor = models.CharField(max_length=200)
     ano_publicacao = models.IntegerField()
     disponivel = models.BooleanField(default=True)
+    genero = models.CharField(max_length=200)
 
     def __str__(self):
         return f"{self.titulo} ({self.autor})"

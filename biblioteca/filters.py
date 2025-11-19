@@ -8,4 +8,4 @@ class LivroFilter(django_filters.FilterSet):
 
     class Meta:
         model = Livro
-        fields = ["titulo", "autor", "disponivel"]
+        fields = ["titulo", "autor", "disponivel", "genero"]

@@ -7,9 +7,16 @@ from django.utils import timezone
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django_filters.views import FilterView
 
+
 from .models import Livro, Leitor, Emprestimo
 from .forms import LivroForm, LeitorForm, EmprestimoForm
 from .filters import LivroFilter
+
+from django.db.models import Count
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
+from .models import Livro, Leitor, Emprestimo
+
 
 @login_required
 def home(request):
@@ -18,7 +25,27 @@ def home(request):
         "leitores": Leitor.objects.count(),
         "emprestimos": Emprestimo.objects.count(),
     }
-    return render(request, "home.html", {"contagem": contagem})
+
+    # Top 6 livros mais emprestados
+    top_livros = (
+        Livro.objects.annotate(total_emprestimos=Count("emprestimo"))
+        .order_by("-total_emprestimos")[:6]
+    )
+
+    top_leitores = (
+        Leitor.objects.annotate(total_emprestimos=Count("emprestimo"))
+        .order_by("-total_emprestimos")[:3]
+    )
+
+    return render(
+        request, 
+        "home.html", 
+        {
+            "contagem": contagem, 
+            "top_livros": top_livros,
+            "top_leitores": top_leitores,
+        },
+    )
 
 class LivroListView(LoginRequiredMixin, FilterView):
     model = Livro
